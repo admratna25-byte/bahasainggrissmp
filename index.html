@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Home, My Chores & My Daily Activities - Grade 7</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- TOP HEADER & PROGRESS BAR -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="school-badge">🏫 SMP IT FAJAR ILAHI | Grade VII</div>
+      <div class="student-pill" id="headerStudentInfo" onclick="navigateTo('quiz')">
+        👤 Guest Student
+      </div>
+    </div>
+    <div class="progress-wrapper" title="Learning Progress">
+      <div class="progress-info">
+        <span>Learning Progress</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION MENU (12 ITEMS) -->
+  <nav class="main-nav" aria-label="Main Menu">
+    <button class="nav-btn active" data-target="home">🏠 Home</button>
+    <button class="nav-btn" data-target="objectives">📚 Learning Objectives</button>
+    <button class="nav-btn" data-target="myhome">🏡 My Home</button>
+    <button class="nav-btn" data-target="mychores">🧹 My Chores</button>
+    <button class="nav-btn" data-target="grammar">📖 Grammar Corner</button>
+    <button class="nav-btn" data-target="instructions">🗣️ Giving Instructions</button>
+    <button class="nav-btn" data-target="games">🎮 Let's Play</button>
+    <button class="nav-btn" data-target="practice">✏️ Practice</button>
+    <button class="nav-btn" data-target="quiz">📝 Quiz</button>
+    <button class="nav-btn" data-target="score">📊 My Score</button>
+    <button class="nav-btn" data-target="lkpd">📄 LKPD</button>
+    <button class="nav-btn" data-target="resources">🔗 Google Resources</button>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="container">
+
+    <!-- 1. HOME SECTION -->
+    <section id="sec-home" class="section active">
+      <div class="hero-card">
+        <div class="hero-icon">🏡✨🧹</div>
+        <h1>MY HOME, MY CHORES, AND MY DAILY ACTIVITIES</h1>
+        <p class="subtitle">Interactive English Learning – Grade 7 (Fase D / Level A1–A2)</p>
+        
+        <div class="identity-box">
+          <div class="id-item"><strong>School:</strong> SMP IT FAJAR ILAHI</div>
+          <div class="id-item"><strong>Subject:</strong> English</div>
+          <div class="id-item"><strong>Teacher:</strong> Ratna Susanty, S.Pd., Gr., M.Pd.</div>
+          <div class="id-item"><strong>Academic Year:</strong> 2026–2027</div>
+        </div>
+
+        <div class="focus-tags">
+          <span>Simple Present Tense</span>
+          <span>Action Verbs</span>
+          <span>Prepositions of Place</span>
+          <span>Conjunctions</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('objectives')">
+            🚀 START LEARNING
+          </button>
+          <button class="btn btn-secondary btn-lg" onclick="navigateTo('quiz')">
+            📝 GO TO FINAL QUIZ
+          </button>
+        </div>
+      </div>
+
+      <!-- QUICK STUDENT DATA CARD -->
+      <div class="card mt-20">
+        <h2>👋 Welcome! Enter Your Student Data</h2>
+        <p class="text-muted">Isi data dirimu terlebih dahulu agar progres dan nilai kuis tersimpan otomatis.</p>
+        <form id="homeStudentForm" class="student-form-grid">
+          <div class="form-group">
+            <label for="stuNameInput">Student Name (Nama Lengkap):</label>
+            <input type="text" id="stuNameInput" placeholder="e.g., Ahmad Fauzan" required />
+          </div>
+          <div class="form-group">
+            <label for="stuClassInput">Class (Kelas):</label>
+            <select id="stuClassInput" required>
+              <option value="">-- Select Class --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+              <option value="VII-E">VII-E</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stuNumberInput">Student Number (No. Absen):</label>
+            <input type="number" id="stuNumberInput" placeholder="e.g., 12" min="1" max="50" required />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-success btn-block">💾 Save Student Data</button>
+          </div>
+        </form>
+        <div id="studentSaveMsg" class="feedback-msg"></div>
+      </div>
+    </section>
+
+    <!-- 2. LEARNING OBJECTIVES SECTION -->
+    <section id="sec-objectives" class="section">
+      <div class="card">
+        <div class="section-header">
+          <h2>📚 Learning Objectives (Tujuan Pembelajaran)</h2>
+          <p>Setelah mengikuti pembelajaran interaktif ini, siswa kelas VII diharapkan mampu:</p>
+        </div>
+        <ul class="objectives-list">
+          <li><span class="chk">✅</span> <strong>Identify rooms in a house</strong> (Mengidentifikasi ruangan-ruangan di rumah).</li>
+          <li><span class="chk">✅</span> <strong>Identify things in the house</strong> (Mengidentifikasi benda-benda di dalam rumah).</li>
+          <li><span class="chk">✅</span> <strong>Describe rooms using simple sentences</strong> (Mendeskripsikan ruangan menggunakan kalimat sederhana).</li>
+          <li><span class="chk">✅</span> <strong>Identify household chores</strong> (Mengidentifikasi kegiatan membersihkan rumah).</li>
+          <li><span class="chk">✅</span> <strong>Use action verbs correctly</strong> (Menggunakan kata kerja tindakan dengan tepat).</li>
+          <li><span class="chk">✅</span> <strong>Use Simple Present Tense</strong> (Menggunakan pola kalimat kebiasaan sehari-hari).</li>
+          <li><span class="chk">✅</span> <strong>Use prepositions of place</strong> (Menggunakan kata depan penunjuk tempat).</li>
+          <li><span class="chk">✅</span> <strong>Use conjunctions</strong> (Menggunakan kata hubung: <em>and, but, because, so</em>).</li>
+          <li><span class="chk">✅</span> <strong>Give simple instructions</strong> (Memberikan dan memahami instruksi sederhana).</li>
+          <li><span class="chk">✅</span> <strong>Write simple sentences about home and chores</strong> (Menulis kalimat sederhana tentang rumah dan tugas rumah).</li>
+        </ul>
+
+        <div class="capaian-box">
+          <h3>🎯 Capaian Pembelajaran (Kurikulum Merdeka)</h3>
+          <p>Siswa mampu memahami dan menggunakan ungkapan serta struktur bahasa sederhana untuk mendeskripsikan rumah, benda di rumah, aktivitas membersihkan rumah, dan memberikan instruksi dalam konteks kehidupan sehari-hari secara komunikatif.</p>
+        </div>
+
+        <div class="text-center mt-20">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('myhome')">
+            🏡 START LEARNING: MY HOME ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY HOME & PREPOSITIONS OF PLACE SECTION -->
+    <section id="sec-myhome" class="section">
+      <div class="card">
+        <h2>🏡 Part 2: Explore My Home</h2>
+        <p class="text-muted">Klik ruangan di bawah ini untuk melihat benda-benda di dalamnya dan dengarkan cara pengucapannya (🔊)!</p>
+
+        <div class="house-grid" id="houseRoomsGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="room-detail-panel" id="roomDetailPanel">
+          <div class="room-detail-header">
+            <h3 id="selectedRoomTitle">🛋️ Living Room (Ruang Tamu)</h3>
+            <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('roomExampleSentences').innerText)">
+              🔊 Listen to Sentences
+            </button>
+          </div>
+          <div class="things-grid" id="roomThingsGrid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="example-box mt-15">
+            <h4>💬 Example Sentences (Contoh Kalimat):</h4>
+            <div id="roomExampleSentences"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREPOSITIONS OF PLACE -->
+      <div class="card mt-20">
+        <h2>📍 Part 3: Prepositions of Place (Kata Depan Tempat)</h2>
+        <p class="text-muted">Pelajari posisi benda di rumah berikut ini:</p>
+        
+        <div class="prep-cards-grid" id="prepCardsGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- DRAG AND DROP / TAP TO PLACE ACTIVITY -->
+        <div class="interactive-box mt-20">
+          <h3>🎯 Interactive Activity: “Where is the Object?”</h3>
+          <p>Seret (drag) atau klik tombol posisi untuk meletakkan benda sesuai perintah!</p>
+          
+          <div class="prep-challenge-box">
+            <div class="prep-prompt" id="prepPromptText">Put the 🐱 Cat <strong>UNDER</strong> the table!</div>
+            
+            <div class="draggable-source">
+              <div id="dragItem" class="drag-token" draggable="true">🐱 Cat</div>
+            </div>
+
+            <div class="drop-zones-grid">
+              <div class="drop-zone" data-pos="on" onclick="checkPrepAnswer('on')">
+                <div class="zone-visual">📦⬆️<br/><strong>ON</strong> (Di atas menempel)</div>
+              </div>
+              <div class="drop-zone" data-pos="under" onclick="checkPrepAnswer('under')">
+                <div class="zone-visual">🪑⬇️<br/><strong>UNDER</strong> (Di bawah)</div>
+              </div>
+              <div class="drop-zone" data-pos="in" onclick="checkPrepAnswer('in')">
+                <div class="zone-visual">📥<br/><strong>IN</strong> (Di dalam)</div>
+              </div>
+              <div class="drop-zone" data-pos="beside" onclick="checkPrepAnswer('beside')">
+                <div class="zone-visual">🪑➡️<br/><strong>BESIDE / NEXT TO</strong> (Di samping)</div>
+              </div>
+              <div class="drop-zone" data-pos="behind" onclick="checkPrepAnswer('behind')">
+                <div class="zone-visual">🚪👤<br/><strong>BEHIND</strong> (Di belakang)</div>
+              </div>
+              <div class="drop-zone" data-pos="in front of" onclick="checkPrepAnswer('in front of')">
+                <div class="zone-visual">📺👀<br/><strong>IN FRONT OF</strong> (Di depan)</div>
+              </div>
+            </div>
+
+            <div id="prepFeedback" class="feedback-banner"></div>
+            <button class="btn btn-secondary mt-10" onclick="nextPrepChallenge()">Next Challenge ➔</button>
+          </div>
+        </div>
+
+        <div class="text-right mt-20">
+          <button class="btn btn-primary" onclick="navigateTo('mychores')">Next: My Chores 🧹 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY CHORES & ACTION VERBS SECTION -->
+    <section id="sec-mychores" class="section">
+      <div class="card">
+        <h2>⚡ Part 4: Action Verbs for Household Chores</h2>
+        <p class="text-muted">Klik kartu kosakata untuk membalik dan melihat arti serta contoh kalimatnya. Klik ikon 🔊 untuk mendengar pengucapan.</p>
+        
+        <div class="flashcards-grid" id="actionVerbsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <h2>🧹 Part 5: “What Chores Do You Do?”</h2>
+        <p class="text-muted">Centang pekerjaan rumah yang biasa kamu lakukan, lalu buat kalimat otomatisnya!</p>
+
+        <div class="chores-checklist" id="choresChecklist">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="mt-15">
+          <label for="choreTimeSelect"><strong>Select Time Expression (Keterangan Waktu):</strong></label>
+          <select id="choreTimeSelect" class="inline-select">
+            <option value="every day">every day (setiap hari)</option>
+            <option value="every morning">every morning (setiap pagi)</option>
+            <option value="after school">after school (sepulang sekolah)</option>
+            <option value="after dinner">after dinner (setelah makan malam)</option>
+            <option value="on weekends">on weekends (pada akhir pekan)</option>
+          </select>
+          <button class="btn btn-primary ml-10" onclick="generateChoreSentences()">✨ Generate My Sentences</button>
+        </div>
+
+        <div id="generatedChoresOutput" class="example-box mt-15" style="display:none;">
+          <h4>📝 My Daily Chores Sentences:</h4>
+          <ul id="generatedChoresList"></ul>
+          <button class="btn btn-sm btn-outline mt-10" onclick="speakGeneratedChores()">🔊 Read My Sentences Aloud</button>
+        </div>
+
+        <div class="text-right mt-20">
+          <button class="btn btn-primary" onclick="navigateTo('grammar')">Next: Grammar Corner 📖 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR CORNER (SIMPLE PRESENT & CONJUNCTIONS) -->
+    <section id="sec-grammar" class="section">
+      <div class="card">
+        <h2>📖 Part 6: Simple Present Tense</h2>
+        <p>Digunakan untuk menyatakan <strong>kebiasaan sehari-hari (daily habits)</strong> dan fakta tentang rumah.</p>
+
+        <div class="table-responsive">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Sentence Type</th>
+                <th>Subject</th>
+                <th>Formula (Rumus)</th>
+                <th>Example (Contoh)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-pos">Positive (+)</span></td>
+                <td><strong>I, You, We, They</strong></td>
+                <td>Subject + <strong>Verb 1</strong></td>
+                <td>I <strong>clean</strong> my room.<br/>They <strong>wash</strong> the dishes.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-pos">Positive (+)</span></td>
+                <td><strong>He, She, It</strong></td>
+                <td>Subject + <strong>Verb 1 + s/es</strong></td>
+                <td>She <strong>cleans</strong> her bedroom.<br/>He <strong>washes</strong> the dishes.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-neg">Negative (-)</span></td>
+                <td><strong>I, You, We, They</strong></td>
+                <td>Subject + <strong>do not (don't)</strong> + Verb 1</td>
+                <td>I <strong>do not clean</strong> the kitchen.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-neg">Negative (-)</span></td>
+                <td><strong>He, She, It</strong></td>
+                <td>Subject + <strong>does not (doesn't)</strong> + Verb 1</td>
+                <td>She <strong>does not clean</strong> the bathroom.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-q">Question (?)</span></td>
+                <td><strong>Do / Does</strong></td>
+                <td><strong>Do/Does</strong> + Subject + Verb 1?</td>
+                <td><strong>Do</strong> you clean your room?<br/><strong>Does</strong> she wash the dishes?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- MINI EXERCISE: SIMPLE PRESENT -->
+        <div class="interactive-box mt-20">
+          <h3>✏️ Quick Check: Simple Present Tense</h3>
+          <div id="spQuickExercise"></div>
+        </div>
+      </div>
+
+      <!-- CONJUNCTIONS -->
+      <div class="card mt-20">
+        <h2>🔗 Part 7: Conjunctions (Kata Hubung)</h2>
+        <p>Gunakan kata hubung untuk menggabungkan dua ide menjadi kalimat yang lebih lengkap:</p>
+
+        <div class="conj-grid">
+          <div class="conj-card">
+            <h3>AND (dan)</h3>
+            <p class="conj-desc">Menambahkan informasi yang setara.</p>
+            <p class="conj-ex"><em>"I sweep the floor <strong>and</strong> wash the dishes."</em></p>
+          </div>
+          <div class="conj-card">
+            <h3>BUT (tetapi)</h3>
+            <p class="conj-desc">Menunjukkan pertentangan/perbedaan.</p>
+            <p class="conj-ex"><em>"My room is small <strong>but</strong> comfortable."</em></p>
+          </div>
+          <div class="conj-card">
+            <h3>BECAUSE (karena)</h3>
+            <p class="conj-desc">Menjelaskan alasan/sebab.</p>
+            <p class="conj-ex"><em>"I clean my room <strong>because</strong> I want it to be tidy."</em></p>
+          </div>
+          <div class="conj-card">
+            <h3>SO (sehingga / jadi)</h3>
+            <p class="conj-desc">Menunjukkan akibat/hasil.</p>
+            <p class="conj-ex"><em>"The floor is dirty, <strong>so</strong> I mop it."</em></p>
+          </div>
+        </div>
+
+        <!-- MINI EXERCISE: CONJUNCTIONS -->
+        <div class="interactive-box mt-20">
+          <h3>✏️ Quick Check: Choose the Correct Conjunction</h3>
+          <div id="conjQuickExercise"></div>
+        </div>
+
+        <div class="text-right mt-20">
+          <button class="btn btn-primary" onclick="navigateTo('instructions')">Next: Giving Instructions 🗣️ ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GIVING INSTRUCTIONS SECTION -->
+    <section id="sec-instructions" class="section">
+      <div class="card">
+        <h2>🗣️ Part 8: Giving Instructions (Memberikan Instruksi)</h2>
+        <p>Kalimat instruksi (<em>Imperative Sentences</em>) dimulai langsung dengan <strong>Verb 1 (Kata Kerja Dasar)</strong> tanpa subjek.</p>
+
+        <div class="instructions-list-grid" id="instructionsVocabGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- ACTIVITY: FOLLOW MY INSTRUCTIONS -->
+        <div class="interactive-box mt-20">
+          <h3>🎯 Activity: “Follow My Instructions”</h3>
+          <p>Baca instruksi berikut, lalu pilih tindakan yang paling tepat!</p>
+          <div id="instructionActivityContainer"></div>
+        </div>
+
+        <div class="text-right mt-20">
+          <button class="btn btn-primary" onclick="navigateTo('games')">Next: Let's Play Mini Games 🎮 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE GAMES SECTION (4 GAMES) -->
+    <section id="sec-games" class="section">
+      <div class="card">
+        <h2>🎮 Part 9: Interactive Mini Games</h2>
+        <p class="text-muted">Pilih salah satu dari 4 permainan edukatif di bawah ini dan kumpulkan skor tertinggimu!</p>
+
+        <div class="game-tabs">
+          <button class="game-tab active" onclick="switchGame(1)">🧩 Game 1: Word Matching</button>
+          <button class="game-tab" onclick="switchGame(2)">📍 Game 2: Where Is It?</button>
+          <button class="game-tab" onclick="switchGame(3)">🧹 Game 3: Clean My Room</button>
+          <button class="game-tab" onclick="switchGame(4)">🔤 Game 4: Sentence Builder</button>
+        </div>
+
+        <div class="game-scoreboard">
+          <span>🏆 Total Game Points: <strong id="totalGamePoints">0</strong></span>
+          <button class="btn btn-sm btn-outline" onclick="resetAllGames()">🔄 Reset Games</button>
+        </div>
+
+        <!-- GAME 1: WORD MATCHING -->
+        <div id="game-panel-1" class="game-panel active">
+          <h3>🧩 Game 1: Word Matching</h3>
+          <p>Klik satu kartu <strong>Kata Bahasa Inggris</strong>, lalu klik pasangan <strong>Gambar/Arti</strong> yang sesuai!</p>
+          <div class="matching-container" id="game1Board"></div>
+          <div id="game1Feedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- GAME 2: WHERE IS IT? -->
+        <div id="game-panel-2" class="game-panel">
+          <h3>📍 Game 2: Where Is It?</h3>
+          <p>Perhatikan petunjuk visual di bawah ini dan tentukan preposisi tempat yang tepat!</p>
+          <div id="game2Board"></div>
+          <div id="game2Feedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- GAME 3: CLEAN MY ROOM -->
+        <div id="game-panel-3" class="game-panel">
+          <h3>🧹 Game 3: Clean My Room!</h3>
+          <p>Kamar ini berantakan! Klik <strong>6 benda yang berantakan/kotor</strong> untuk merapikan kamar (jangan klik furnitur yang sudah rapi!).</p>
+          <div class="room-messy-grid" id="game3Board"></div>
+          <div id="game3Feedback" class="feedback-banner"></div>
+        </div>
+
+        <!-- GAME 4: SENTENCE BUILDER -->
+        <div id="game-panel-4" class="game-panel">
+          <h3>🔤 Game 4: Sentence Builder</h3>
+          <p>Klik kata-kata acak di bawah ini untuk menyusun kalimat Bahasa Inggris yang benar!</p>
+          <div id="game4Board"></div>
+          <div id="game4Feedback" class="feedback-banner"></div>
+        </div>
+
+        <div class="text-right mt-20">
+          <button class="btn btn-primary" onclick="navigateTo('practice')">Next: Practice Exercises ✏️ ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PRACTICE SECTION (30 QUESTIONS: 10 MC, 10 FILL, 5 ARRANGE, 5 SHORT) -->
+    <section id="sec-practice" class="section">
+      <div class="card">
+        <h2>✏️ Part 10: Guided Practice (30 Latihan Soal)</h2>
+        <p class="text-muted">Kerjakan latihan berikut untuk menguji pemahamanmu sebelum mengikuti Final Quiz. Feedback muncul otomatis!</p>
+
+        <div class="practice-tabs">
+          <button class="prac-tab active" onclick="switchPracticeTab('A')">A. Multiple Choice (10)</button>
+          <button class="prac-tab" onclick="switchPracticeTab('B')">B. Fill in the Blanks (10)</button>
+          <button class="prac-tab" onclick="switchPracticeTab('C')">C. Arrange Words (5)</button>
+          <button class="prac-tab" onclick="switchPracticeTab('D')">D. Short Answer (5)</button>
+        </div>
+
+        <div id="practice-part-A" class="practice-part active"></div>
+        <div id="practice-part-B" class="practice-part"></div>
+        <div id="practice-part-C" class="practice-part"></div>
+        <div id="practice-part-D" class="practice-part"></div>
+
+        <div class="practice-summary-bar mt-20">
+          <span>Practice Score: <strong id="practiceScoreDisplay">0 / 30</strong></span>
+          <button class="btn btn-primary" onclick="navigateTo('quiz')">Ready for Final Quiz 📝 ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. QUIZ SECTION (20 RANDOMIZED QUESTIONS + STUDENT FORM) -->
+    <section id="sec-quiz" class="section">
+      <div class="card" id="quizGateCard">
+        <h2>📝 Part 11: Final Assessment Quiz (20 Questions)</h2>
+        <p>Masukkan identitas siswa sebelum memulai kuis akhir. Soal dan pilihan jawaban akan diacak secara otomatis.</p>
+
+        <form id="quizStartForm" class="student-form-grid mt-15">
+          <div class="form-group">
+            <label for="quizStuName">Student Name (Nama Siswa): *</label>
+            <input type="text" id="quizStuName" required placeholder="Nama Lengkap" />
+          </div>
+          <div class="form-group">
+            <label for="quizStuClass">Class (Kelas): *</label>
+            <select id="quizStuClass" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+              <option value="VII-E">VII-E</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quizStuNumber">Student Number (No. Absen): *</label>
+            <input type="number" id="quizStuNumber" required min="1" max="50" placeholder="No. Absen" />
+          </div>
+          <div class="form-group align-end">
+            <button type="submit" class="btn btn-primary btn-block btn-lg">▶️ START FINAL QUIZ</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="quizActiveCard" style="display:none;">
+        <div class="quiz-top-bar">
+          <div><strong>Student:</strong> <span id="quizBannerStudent"></span></div>
+          <div><strong>Answered:</strong> <span id="quizAnsweredCount">0</span> / 20</div>
+        </div>
+
+        <div id="quizQuestionsContainer"></div>
+
+        <div class="text-center mt-20">
+          <button class="btn btn-success btn-lg" onclick="submitFinalQuiz()">✅ SUBMIT QUIZ & SEE SCORE</button>
+        </div>
+      </div>
+
+      <!-- QUIZ RESULT & REFLECTION -->
+      <div class="card" id="quizResultCard" style="display:none;">
+        <div class="completion-banner">
+          <h2>🎉 Great Job! You have completed the lesson!</h2>
+          <p id="resultStudentMeta"></p>
+        </div>
+
+        <div class="score-display-box">
+          <div class="score-circle">
+            <span id="finalScoreNumber">0</span>
+            <small>/ 100</small>
+          </div>
+          <div class="score-details">
+            <h3 id="finalScoreCategory">Excellent! 🌟</h3>
+            <p>✅ Correct Answers: <strong id="finalCorrectCount">0</strong></p>
+            <p>❌ Incorrect Answers: <strong id="finalIncorrectCount">0</strong></p>
+            <p>📌 Status: <strong id="finalCompletionStatus">Completed</strong></p>
+          </div>
+        </div>
+
+        <!-- GOOGLE SHEETS SUBMISSION STATUS -->
+        <div class="sheets-sync-box mt-15">
+          <p id="sheetsSyncStatus">⏳ Preparing to send score to Teacher's Google Sheets...</p>
+          <button class="btn btn-sm btn-outline" id="retrySheetsBtn" onclick="sendResultToGoogleSheets()" style="display:none;">
+            🔄 Retry Send to Google Sheets
+          </button>
+        </div>
+
+        <!-- ANSWER REVIEW (SHOWN ONLY AFTER COMPLETION) -->
+        <div class="mt-20">
+          <button class="btn btn-secondary" onclick="toggleQuizReview()">🔍 Show / Hide Answer Review</button>
+          <div id="quizReviewContainer" class="mt-15" style="display:none;"></div>
+        </div>
+
+        <!-- PART 12: REFLECTION -->
+        <div class="reflection-box mt-20">
+          <h3>🪞 Part 12: Student Reflection (Refleksi Pembelajaran)</h3>
+          <p><strong>What did you learn today?</strong> (Centang yang sudah kamu kuasai):</p>
+          <div class="reflection-checks">
+            <label><input type="checkbox" value="I can describe my house." /> I can describe my house.</label>
+            <label><input type="checkbox" value="I can talk about household chores." /> I can talk about household chores.</label>
+            <label><input type="checkbox" value="I can use Simple Present Tense." /> I can use Simple Present Tense.</label>
+            <label><input type="checkbox" value="I can use prepositions of place." /> I can use prepositions of place.</label>
+            <label><input type="checkbox" value="I can give simple instructions." /> I can give simple instructions.</label>
+          </div>
+          <div class="form-group mt-10">
+            <label for="reflFav">My favorite activity today is...</label>
+            <input type="text" id="reflFav" placeholder="e.g., Playing Clean My Room game" />
+          </div>
+          <div class="form-group mt-10">
+            <label for="reflPractice">One thing I still need to practice is...</label>
+            <input type="text" id="reflPractice" placeholder="e.g., Using does/doesn't in Simple Present Tense" />
+          </div>
+          <button class="btn btn-primary mt-10" onclick="saveReflection()">💾 Save Reflection</button>
+          <span id="reflSavedMsg" class="feedback-msg"></span>
+        </div>
+
+        <div class="hero-actions mt-20">
+          <button class="btn btn-warning btn-lg" onclick="retryQuiz()">🔄 TRY AGAIN</button>
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('score')">📊 VIEW MY SCORE</button>
+          <button class="btn btn-outline btn-lg" onclick="window.print()">🖨️ PRINT RESULT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MY SCORE SECTION -->
+    <section id="sec-score" class="section">
+      <div class="card">
+        <div class="section-header">
+          <h2>📊 Part 10: My Learning Report & Score</h2>
+          <p>Ringkasan pencapaian belajar siswa di SMP IT FAJAR ILAHI.</p>
+        </div>
+
+        <div id="scoreReportContent" class="report-card">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="hero-actions mt-20">
+          <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF Report</button>
+          <button class="btn btn-danger" onclick="resetAllProgress()">🗑️ Reset All Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. LKPD SECTION -->
+    <section id="sec-lkpd" class="section">
+      <div class="card">
+        <h2>📄 Part 11: Lembar Kerja Peserta Didik (LKPD)</h2>
+        <p>Unduh atau kerjakan LKPD digital untuk kegiatan menulis dan berbicara di kelas bersama guru.</p>
+
+        <div class="lkpd-preview-box">
+          <h3>📝 Tugas Proyek Mini: "My Dream Home & My Daily Chores"</h3>
+          <ol>
+            <li>Gambarlah denah sederhana rumahmu (minimal 4 ruangan).</li>
+            <li>Tuliskan minimal 3 benda di setiap ruangan menggunakan <em>There is / There are</em> dan <em>Prepositions of Place</em>.</li>
+            <li>Tuliskan 5 kalimat kegiatan membersihkan rumah yang kamu lakukan menggunakan <em>Simple Present Tense</em> dan <em>Conjunctions (and, but, because, so)</em>.</li>
+            <li>Presentasikan hasil karyamu di depan kelas!</li>
+          </ol>
+        </div>
+
+        <div class="hero-actions mt-20">
+          <a href="YOUR_GOOGLE_DOCS_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" onclick="return checkDocLink(this.href)">
+            📄 OPEN LKPD (Google Docs)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. GOOGLE RESOURCES SECTION -->
+    <section id="sec-resources" class="section">
+      <div class="card">
+        <h2>🔗 Part 12: Google Workspace Learning Resources</h2>
+        <p>Akses dokumen materi pembelajaran, LKPD digital, dan rekap nilai kelas melalui tautan resmi di bawah ini:</p>
+
+        <div class="resources-grid mt-15">
+          <div class="resource-card">
+            <div class="res-icon">📚</div>
+            <h3>Learning Material</h3>
+            <p>Handout ringkasan materi Bab "My Home, My Chores, and My Daily Activities" dalam format Google Docs.</p>
+            <a href="YOUR_GOOGLE_DOCS_MATERIAL_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" onclick="return checkDocLink(this.href)">
+              📚 OPEN LEARNING MATERIAL
+            </a>
+          </div>
+
+          <div class="resource-card">
+            <div class="res-icon">📄</div>
+            <h3>Student Worksheet (LKPD)</h3>
+            <p>Lembar kerja digital yang dapat disalin (Make a Copy) dan dikerjakan siswa secara mandiri atau berkelompok.</p>
+            <a href="YOUR_GOOGLE_DOCS_LINK" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-block" onclick="return checkDocLink(this.href)">
+              📄 OPEN LKPD
+            </a>
+          </div>
+
+          <div class="resource-card">
+            <div class="res-icon">📊</div>
+            <h3>Google Sheets Integration</h3>
+            <p>Hasil kuis siswa otomatis terkirim ke Google Spreadsheet guru apabila URL Web App Apps Script sudah dikonfigurasi.</p>
+            <button class="btn btn-outline btn-block" onclick="testSheetsConnection()">
+              🔌 Check Connection Status
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <p><strong>SMP IT FAJAR ILAHI</strong> • English Grade VII • Teacher: Ratna Susanty, S.Pd., Gr., M.Pd.</p>
+    <p>Academic Year 2026–2027 • Kurikulum Merdeka Interactive Media</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
